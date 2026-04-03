@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Anniversary Surprise ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial;
+  text-align:center;
+  background: linear-gradient(to right,#ff758c,#ff7eb3);
+  color:white;
+}
+
+.container{
+  margin-top:50px;
+}
+
+input{
+  padding:10px;
+  margin:8px;
+  border-radius:6px;
+  border:none;
+}
+
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:10px;
+  background:white;
+  color:#ff4d6d;
+  cursor:pointer;
+}
+
+#output{
+  display:none;
+  margin-top:30px;
+}
+
+img{
+  width:200px;
+  border-radius:10px;
+  margin-top:15px;
+}
+
+/* hearts */
+.heart{
+  position:fixed;
+  color:red;
+  animation:float 4s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(0);}
+  to{transform:translateY(-600px);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>💖 Create Your Anniversary Surprise 💖</h1>
+
+<input type="text" id="yourName" placeholder="Your Name"><br>
+<input type="text" id="partnerName" placeholder="Partner Name"><br>
+<input type="date" id="date"><br>
+<input type="file" id="photo"><br>
+
+<button onclick="generate()">Create Surprise 🎁</button>
+
+<div id="output">
+  <h2 id="title"></h2>
+  <img id="image" src="">
+  <p id="message"></p>
+</div>
+
+</div>
+
+<!-- music -->
+<audio id="music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+<script>
+
+function generate(){
+  let name1=document.getElementById("yourName").value;
+  let name2=document.getElementById("partnerName").value;
+  let date=document.getElementById("date").value;
+  let file=document.getElementById("photo").files[0];
+
+  if(name1=="" || name2==""){
+    alert("Please fill all details ❤️");
+    return;
+  }
+
+  document.getElementById("output").style.display="block";
+
+  document.getElementById("title").innerHTML=
+    "💖 Happy Anniversary " + name1 + " & " + name2 + " 💖";
+
+  let text="Dear " + name2 + " ❤️\n\n" +
+  "Happy Anniversary 💖\n\n" +
+  "Every moment with you feels magical...\n" +
+  "You make my life beautiful 💕\n\n" +
+  "Thank you for being mine ❤️";
+
+  typeText(text);
+
+  // photo preview
+  if(file){
+    let reader=new FileReader();
+    reader.onload=function(e){
+      document.getElementById("image").src=e.target.result;
+    }
+    reader.readAsDataURL(file);
+  }
+
+  document.getElementById("music").play();
+}
+
+/* typing effect */
+let i=0;
+function typeText(text){
+  let msg=document.getElementById("message");
+  msg.innerHTML="";
+  i=0;
+
+  function typing(){
+    if(i<text.length){
+      msg.innerHTML+=text.charAt(i);
+      i++;
+      setTimeout(typing,40);
+    }
+  }
+  typing();
+}
+
+/* hearts */
+function createHeart(){
+  let heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),4000);
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
